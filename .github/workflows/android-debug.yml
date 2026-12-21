@@ -55,10 +55,14 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Setup Android SDK
+      -       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
-
-      - name: Install dependencies
+        with:
+          packages: |
+            platform-tools
+            platforms;android-35
+            build-tools;35.0.0
+      - name: Instal dependencies
         run: npm install --no-audit --no-fund
         working-directory: ${{ env.PROJECT_DIR }}
 
